@@ -32,10 +32,7 @@ namespace Pr_11
                     string b = "";
                     foreach (char s in a)
                     {
-                        if (!char.IsWhiteSpace(s))
-                        {
                             b += char.ToLower(s);
-                        }
                     }
                     bool Palindrome = true;
                     int left = 0;
@@ -51,9 +48,7 @@ namespace Pr_11
                         left++;
                         right--;
                     }
-                    Console.WriteLine($"Результат проверки:");
-                    Console.WriteLine($"Исходная строка: {a}");
-                    Console.WriteLine($"Без пробелов: {b}");
+                    Console.Write($"Результат проверки: ");
                     if (Palindrome)
                     {
                         Console.ForegroundColor = ConsoleColor.Green;
@@ -70,18 +65,21 @@ namespace Pr_11
                 {
                     Console.BackgroundColor = ConsoleColor.Red;
                     Console.WriteLine($"Ошибка:{fEx.Message}");
+                    Console.ResetColor();
                     continue;
                 }
                 catch (OverflowException oEx)
                 {
                     Console.BackgroundColor = ConsoleColor.Red;
                     Console.WriteLine($"Ошибка: {oEx.Message}");
+                    Console.ResetColor();
                     continue;
                 }
                 catch (Exception ex)
                 {
                     Console.BackgroundColor = ConsoleColor.Red;
                     Console.WriteLine($"Произошла ошибка: {ex.Message}");
+                    Console.ResetColor();
                     continue;
                 }
                 Console.WriteLine("Выберите действие:");
@@ -103,9 +101,7 @@ namespace Pr_11
                         Console.ReadKey();
                         break;
                 }
-                Console.ReadKey();
             }
         }
     }
 }
-
